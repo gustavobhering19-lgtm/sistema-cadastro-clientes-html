@@ -1,415 +1,369 @@
-<!DOCTYPE html>
 <html>
 
-<head>
-    <meta charset="UTF-8">
+	<head>
 
-    <link rel="stylesheet"
-        href="https://maxcdn.bootstrapcdn.com/bootstrap/3.4.1/css/bootstrap.min.css">
+		<meta charset="UTF-8">
 
-    <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.6.0/jquery.min.js"></script>
+		<link rel="stylesheet" href="resources/css/bootstrap.min.css">
 
-    <script src="https://maxcdn.bootstrapcdn.com/bootstrap/3.4.1/js/bootstrap.min.js"></script>
-</head>
+		<script src="resources/js/jquery.min.js"></script>
+		<script src="resources/js/bootstrap.min.js"></script>
 
-<body>
+	</head>
 
-    <nav class="navbar navbar-default">
-        <div class="container-fluid">
+	<body>
 
-            <div class="navbar-header">
+		<nav class="navbar navbar-default">
 
-                <button type="button" class="navbar-toggle collapsed"
-                    data-toggle="collapse"
-                    data-target="#navbar">
+			<div class="container-fluid">
 
-                    <span class="icon-bar"></span>
-                    <span class="icon-bar"></span>
-                    <span class="icon-bar"></span>
+				<div class="navbar-header">
 
-                </button>
+					<button type="button" class="navbar-toggle collapsed" data-toggle="collapse" data-target="#navbar">
 
-                <a class="navbar-brand" href="#">
-                    Sistema de Cadastro Unico
-                </a>
+						<span class="icon-bar"></span>
+						<span class="icon-bar"></span>
+						<span class="icon-bar"></span>
 
-            </div>
+					</button>
 
-            <div id="navbar" class="navbar-collapse collapse">
+					<a class="navbar-brand">Sistema de Cadastro Unico</a>
 
-                <ul class="nav navbar-nav">
+				</div>
 
-                    <li>
-                        <a href="#">Vendas</a>
-                    </li>
+				<div id="navbar" class="navbar-collapse collapse">
 
-                    <li>
-                        <a href="#">Estoque</a>
-                    </li>
+					<ul class="nav navbar-nav">
 
-                    <li>
-                        <a href="#">Contatos</a>
-                    </li>
+						<li>
+							<a href="vendas.html">Vendas</a>
+						</li>
 
-                    <li class="dropdown">
+						<li>
+							<a href="estoque.html">Estoque</a>
+						</li>
 
-                        <a href="#"
-                            class="dropdown-toggle"
-                            data-toggle="dropdown"
-                            role="button"
-                            aria-expanded="false">
+						<li class="active">
+							<a href="#">Contatos</a>
+						</li>
 
-                            Cadastros <span class="caret"></span>
+					</ul>
 
-                        </a>
+				</div>
 
-                        <ul class="dropdown-menu">
+			</div>
 
-                            <li>
-                                <a href="#">Clientes</a>
-                            </li>
+		</nav>
 
-                            <li class="divider"></li>
+		<div class="container">
 
-                            <li>
-                                <a href="#">Produtos</a>
-                            </li>
+			<!-- MODAL -->
 
-                        </ul>
+			<div class="modal fade" id="myModal">
 
-                    </li>
+				<div class="modal-dialog">
 
-                    <li class="dropdown">
+					<div class="panel panel-default">
 
-                        <a href="#"
-                            class="dropdown-toggle"
-                            data-toggle="dropdown"
-                            role="button"
-                            aria-expanded="false">
+						<div class="panel-heading">
 
-                            Relatórios <span class="caret"></span>
+							<h3 class="panel-title text-center">CADASTRO DE CLIENTE</h3>
 
-                        </a>
+						</div>
 
-                        <ul class="dropdown-menu">
+						<div class="panel-body">
 
-                            <li>
-                                <a href="#">Vendas</a>
-                            </li>
+							<form class="form-horizontal">
 
-                            <li class="divider"></li>
+								<fieldset>
 
-                            <li>
-                                <a href="#">Financeiro</a>
-                            </li>
+									<legend>Dados Pessoais</legend>
 
-                        </ul>
+									<div class="form-group">
 
-                    </li>
+										<label class="col-sm-2 control-label">Documento</label>
 
-                </ul>
+										<div class="col-sm-4">
 
-            </div>
+											<input type="text" class="form-control" id="Documento">
 
-        </div>
-    </nav>
+										</div>
 
-    <div class="container">
+									</div>
 
-        <div class="panel panel-default">
+									<div class="form-group">
 
-            <div class="panel-heading">
-                <h3 class="panel-title text-center">
-                    CLIENTES CADASTRADOS
-                </h3>
-            </div>
+										<label class="col-sm-2 control-label">Nome</label>
 
-            <div class="panel-body">
+										<div class="col-sm-4">
 
-                <a data-toggle="modal"
-                    data-target="#myModal"
-                    class="btn btn-primary">
+											<input type="text" class="form-control" id="nome">
 
-                    <span class="glyphicon glyphicon-plus"></span>
-                    Novo
+										</div>
 
-                </a>
+									</div>
 
-                <div class="table-responsive">
+									<div class="form-group">
 
-                    <table class="table table-striped table-hover">
+										<label class="col-sm-2 control-label">Sexo</label>
 
-                        <thead>
+										<div class="col-sm-4">
 
-                            <tr>
-                                <th>Documento</th>
-                                <th>NOME</th>
-                                <th>EMAIL</th>
-                                <th>TELEFONE</th>
-                                <th>AÇÕES</th>
-                            </tr>
+											<label class="radio-inline">
+												<input type="radio" name="sexo" value="Feminino"> Feminino
+											</label>
 
-                        </thead>
+											<label class="radio-inline">
+												<input type="radio" name="sexo" value="Masculino"> Masculino
+											</label>
 
-                        <tbody id="ListaCadastro"></tbody>
+										</div>
 
-                    </table>
+									</div>
 
-                </div>
+								</fieldset>
 
-            </div>
+								<fieldset>
 
-        </div>
+									<legend>Contato</legend>
 
-    </div>
+									<div class="form-group">
 
-    <!-- MODAL -->
+										<label class="col-sm-2 control-label">Email</label>
 
-    <div class="modal fade" id="myModal">
+										<div class="col-sm-4">
 
-        <div class="modal-dialog">
+											<input type="email" class="form-control" id="email">
 
-            <div class="modal-content">
+										</div>
 
-                <div class="modal-header">
+									</div>
 
-                    <button type="button"
-                        class="close"
-                        data-dismiss="modal">
+									<div class="form-group">
 
-                        &times;
+										<label class="col-sm-2 control-label">Telefone</label>
 
-                    </button>
+										<div class="col-sm-4">
 
-                    <h4 class="modal-title">
-                        CADASTRO DE CLIENTE
-                    </h4>
+											<input type="tel" class="form-control" id="telefone">
 
-                </div>
+										</div>
 
-                <div class="modal-body">
+									</div>
 
-                    <form class="form-horizontal">
+								</fieldset>
 
-                        <fieldset>
+								<fieldset>
 
-                            <legend>Dados Pessoais</legend>
+									<legend>Região</legend>
 
-                            <div class="form-group">
+									<div class="form-group">
 
-                                <label class="col-sm-2 control-label">
-                                    Documento
-                                </label>
+										<label class="col-sm-2 control-label">UF</label>
 
-                                <div class="col-sm-6">
+										<div class="col-sm-4">
 
-                                    <input type="text"
-                                        class="form-control"
-                                        id="Documento">
+											<select class="form-control" id="uf">
 
-                                </div>
+												<option value="">Selecione</option>
+												<option>AC</option>
+												<option>AL</option>
+												<option>AM</option>
+												<option>AP</option>
+												<option>BA</option>
+												<option>CE</option>
+												<option>DF</option>
+												<option>ES</option>
+												<option>GO</option>
+												<option>MA</option>
+												<option>MG</option>
+												<option>MS</option>
+												<option>MT</option>
+												<option>PA</option>
+												<option>PB</option>
+												<option>PE</option>
+												<option>PI</option>
+												<option>PR</option>
+												<option>RJ</option>
+												<option>RN</option>
+												<option>RO</option>
+												<option>RR</option>
+												<option>RS</option>
+												<option>SC</option>
+												<option>SE</option>
+												<option>SP</option>
+												<option>TO</option>
 
-                            </div>
+											</select>
 
-                            <div class="form-group">
+										</div>
 
-                                <label class="col-sm-2 control-label">
-                                    Nome
-                                </label>
+									</div>
 
-                                <div class="col-sm-6">
+								</fieldset>
 
-                                    <input type="text"
-                                        class="form-control"
-                                        id="nome">
+								<button type="button" class="btn btn-primary" onclick="SalvarCadastro()">
 
-                                </div>
+									<span class="glyphicon glyphicon-floppy-disk"></span> Gravar
 
-                            </div>
+								</button>
 
-                            <div class="form-group">
+							</form>
 
-                                <label class="col-sm-2 control-label">
-                                    Sexo
-                                </label>
+						</div>
 
-                                <div class="col-sm-6">
+					</div>
 
-                                    <label class="radio-inline">
-                                        <input type="radio"
-                                            name="sexo"
-                                            value="FEMININO">
-                                        Feminino
-                                    </label>
+				</div>
 
-                                    <label class="radio-inline">
-                                        <input type="radio"
-                                            name="sexo"
-                                            value="MASCULINO">
-                                        Masculino
-                                    </label>
+			</div>
 
-                                </div>
+			<!-- TABELA -->
 
-                            </div>
+			<div class="panel panel-default">
 
-                        </fieldset>
+				<div class="panel-heading">
 
-                        <fieldset>
+					<h3 class="panel-title text-center">CLIENTES CADASTRADOS</h3>
 
-                            <legend>Contato</legend>
+				</div>
 
-                            <div class="form-group">
+				<div class="panel-body">
 
-                                <label class="col-sm-2 control-label">
-                                    Email
-                                </label>
+					<button class="btn btn-primary" data-toggle="modal" data-target="#myModal">
 
-                                <div class="col-sm-6">
+						<span class="glyphicon glyphicon-plus"></span> Novo
 
-                                    <input type="email"
-                                        class="form-control"
-                                        id="email">
+					</button>
 
-                                </div>
+					<div class="table-responsive">
 
-                            </div>
+						<table class="table table-striped table-hover">
 
-                            <div class="form-group">
+							<thead>
 
-                                <label class="col-sm-2 control-label">
-                                    Telefone
-                                </label>
+								<tr>
 
-                                <div class="col-sm-6">
+									<th>Documento</th>
+									<th>Nome</th>
+									<th>Sexo</th>
+									<th>Email</th>
+									<th>Telefone</th>
+									<th>UF</th>
+									<th>Ações</th>
 
-                                    <input type="tel"
-                                        class="form-control"
-                                        id="telefone">
+								</tr>
 
-                                </div>
+							</thead>
 
-                            </div>
+							<tbody id="ListaCadastro">
 
-                        </fieldset>
+							</tbody>
 
-                    </form>
+						</table>
 
-                </div>
+					</div>
 
-                <div class="modal-footer">
+				</div>
 
-                    <button class="btn btn-primary"
-                        onclick="SalvarCadastro()">
+			</div>
 
-                        <span class="glyphicon glyphicon-floppy-disk"></span>
-                        Gravar
+		</div>
 
-                    </button>
+		<script>
 
-                    <button class="btn btn-default"
-                        data-dismiss="modal">
+			function SalvarCadastro()
+			{
 
-                        Fechar
+				var Documento = $("#Documento").val();
+				var Nome = $("#nome").val();
+				var Sexo = $("input[name='sexo']:checked").val();
+				var Email = $("#email").val();
+				var Telefone = $("#telefone").val();
+				var Uf = $("#uf").val();
 
-                    </button>
+				if(Documento == "" || Nome == "")
+				{
+					alert("Documento e Nome são obrigatórios");
+					return;
+				}
 
-                </div>
+				AdicionarLinhaTabela(Documento,Nome,Sexo,Email,Telefone,Uf);
 
-            </div>
+				LimparCamposForm();
 
-        </div>
+				$("#myModal").modal("hide");
 
-    </div>
+			}
 
-    <script>
+			function AdicionarLinhaTabela(Documento,Nome,Sexo,Email,Telefone,Uf)
+			{
 
-        function SalvarCadastro() {
+				var linha =
+				"<tr id='linha_"+Documento+"'>"+
+					"<td>"+Documento+"</td>"+
+					"<td>"+Nome+"</td>"+
+					"<td>"+Sexo+"</td>"+
+					"<td>"+Email+"</td>"+
+					"<td>"+Telefone+"</td>"+
+					"<td>"+Uf+"</td>"+
+					"<td>"+
+						"<button class='btn btn-info btn-sm' onclick=\"EditarUsuario('"+Documento+"')\">Editar</button> "+
+						"<button class='btn btn-danger btn-sm' onclick=\"RemoveLinha('"+Documento+"')\">Excluir</button>"+
+					"</td>"+
+				"</tr>";
 
-            var Documento = $("#Documento").val();
-            var Nome = $("#nome").val();
-            var Email = $("#email").val();
-            var Telefone = $("#telefone").val();
+				$("#ListaCadastro").prepend(linha);
 
-            var validar = 1;
+			}
 
-            if (Documento == "") {
+			function RemoveLinha(Documento)
+			{
 
-                alert("Documento é obrigatório");
+				$("#linha_"+Documento).remove();
 
-                $("#Documento").css("background-color", "red");
+			}
 
-                validar = 0;
-            }
+			function EditarUsuario(Documento)
+			{
 
-            if (Nome == "") {
+				var linha = $("#linha_"+Documento);
 
-                alert("Nome é obrigatório");
+				var doc = linha.find("td:eq(0)").text();
+				var nome = linha.find("td:eq(1)").text();
+				var sexo = linha.find("td:eq(2)").text();
+				var email = linha.find("td:eq(3)").text();
+				var telefone = linha.find("td:eq(4)").text();
+				var uf = linha.find("td:eq(5)").text();
 
-                $("#nome").css("background-color", "red");
+				$("#Documento").val(doc);
+				$("#nome").val(nome);
+				$("#email").val(email);
+				$("#telefone").val(telefone);
+				$("#uf").val(uf);
 
-                validar = 0;
-            }
+				$("input[name='sexo'][value='"+sexo+"']").prop("checked", true);
 
-            if (validar == 1) {
+				RemoveLinha(doc);
 
-                AdicionarLinhaTabela(
-                    Documento,
-                    Nome,
-                    Email,
-                    Telefone
-                );
+				$("#myModal").modal("show");
 
-                LimparCamposForm();
-            }
+			}
 
-        }
+			function LimparCamposForm()
+			{
 
-        function AdicionarLinhaTabela(
-            Documento,
-            Nome,
-            Email,
-            Telefone
-        ) {
+				$("#Documento").val("");
+				$("#nome").val("");
+				$("#email").val("");
+				$("#telefone").val("");
+				$("#uf").val("");
+				$("input[name='sexo']").prop("checked", false);
 
-            var linhaNova = '<tr id="Linha' + Documento + '">';
+			}
 
-            linhaNova += '<td>' + Documento + '</td>';
-            linhaNova += '<td>' + Nome + '</td>';
-            linhaNova += '<td>' + Email + '</td>';
-            linhaNova += '<td>' + Telefone + '</td>';
+		</script>
 
-            linhaNova += '<td>';
-
-            linhaNova += '<a href="#" onclick="RemoveLinha(' + Documento + ')" class="btn btn-danger btn-sm">Excluir</a>';
-
-            linhaNova += '</td>';
-
-            linhaNova += '</tr>';
-
-            $("#ListaCadastro").prepend(linhaNova);
-
-            $('#myModal').modal('hide');
-
-        }
-
-        function LimparCamposForm() {
-
-            $("#Documento").val("");
-            $("#nome").val("");
-            $("#email").val("");
-            $("#telefone").val("");
-
-        }
-
-        function RemoveLinha(Documento) {
-
-            $("#Linha" + Documento).remove();
-
-        }
-
-    </script>
-
-</body>
+	</body>
 
 </html>
